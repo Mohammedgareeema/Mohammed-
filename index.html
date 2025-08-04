@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title> موقعي الشخصي</title>
+  <style>
+    body { font-family: Arial; direction: rtl; background: #f4f4f4; margin: 0; padding: 10px; }
+    header, footer { background: #222; color: white; text-align: center; padding: 15px; }
+    section { background: white; margin: 10px 0; padding: 15px; border-radius: 10px; }
+    h2 { color: #333; }
+    input, button { margin: 5px 0; padding: 6px; }
+    button { background: #28a745; color: white; border: none; cursor: pointer; }
+    a { color: #007bff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>محمد عبد الله</h1>
+  <p>مرحباً بكم في موقعي الشخصي</p>
+</header>
+
+<section>
+  <h2>الصفحة الرئيسية</h2>
+  <p>أهلاً بكم في الموقع الرسمي لـ محمد عبد الله ، حيث أشارككم أعمالي ومعارفي البرمجية.</p>
+</section>
+
+<section>
+  <h2>تعريف شخصي</h2>
+  <p>أنا محمد عبد الله ، طالب بجامعة الجزيرة ،كلية العلوم الرياضية و الحاسوب ، مطور ومهتم بعالم التقنية والتصميم.</p>
+  <p>
+    <img src="Im.jpg" width="60%" height="60%">
+  </p>
+</section>
+
+<section>
+  <h2>نبذة مختصرة</h2>
+  <p>متخصص في تطوير الواجهات باستخدام HTML وCSS، ولدي شغف في تعلم البرمجة وتقديم حلول برمجية بسيطة ومفيدة.</p>
+</section>
+
+<section>
+  <h2>رسالة ترحيبية</h2>
+  <p>مرحباً بك! هذا الموقع يعرض بعضاً من مشاريعي البسيطة وأفكاري البرمجية، أتمنى أن تجد فيه الفائدة.</p>
+</section>
+
+<section>
+  <h2>أعمال قمت بها</h2>
+  <ul>
+    <li>تصميم صفحات ويب بلغة HTML وCSS</li>
+    <li>برمجة أدوات لحسابات رياضية</li>
+    <li>تصميم شعارات باستخدام برامج التصميم</li>
+  </ul>
+</section>
+
+<section>
+  <h2>معادلات رياضية</h2>
+
+  <h3>🔹 حساب حجم الأسطوانة</h3>
+  نصف القطر: <input id="r1" type="number">
+  الارتفاع: <input id="h1" type="number">
+  <button onclick="calcCylinder()">احسب</button>
+  <p id="res1"></p>
+
+  <h3>🔹 حساب مساحة الدائرة</h3>
+  نصف القطر: <input id="r2" type="number">
+  <button onclick="calcCircle()">احسب</button>
+  <p id="res2"></p>
+
+  <h3>🔹 حل معادلة من الدرجة الثانية</h3>
+  a: <input id="a" type="number">
+  b: <input id="b" type="number">
+  c: <input id="c" type="number">
+  <button onclick="solveQuadratic()">حل</button>
+  <p id="res3"></p>
+</section>
+
+<section>
+  <h2>تواصل معي</h2>
+  <p>راسلني عبر البريد: <a href="mailto:mohammedabdo56@gmail.com">mohammedabdo56@gmail.com</a></p>
+</section>
+
+<footer>
+  <p>© 2025  - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+  function calcCylinder() {
+    let r = parseFloat(document.getElementById("r1").value);
+    let h = parseFloat(document.getElementById("h1").value);
+    if (isNaN(r) || isNaN(h)) {
+      document.getElementById("res1").innerText = "يرجى إدخال قيم صحيحة.";
+      return;
+    }
+    let volume = Math.PI * r * r * h;
+    document.getElementById("res1").innerText = "حجم الأسطوانة = " + volume.toFixed(2);
+  }
+
+  function calcCircle() {
+    let r = parseFloat(document.getElementById("r2").value);
+    if (isNaN(r)) {
+      document.getElementById("res2").innerText = "يرجى إدخال نصف القطر.";
+      return;
+    }
+    let area = Math.PI * r * r;
+    document.getElementById("res2").innerText = "مساحة الدائرة = " + area.toFixed(2);
+  }
+
+  function solveQuadratic() {
+    let a = parseFloat(document.getElementById("a").value);
+    let b = parseFloat(document.getElementById("b").value);
+    let c = parseFloat(document.getElementById("c").value);
+    if (isNaN(a) || isNaN(b) || isNaN(c)) {
+      document.getElementById("res3").innerText = "يرجى إدخال جميع القيم.";
+      return;
+    }
+
+    let d = b * b - 4 * a * c;
+    if (d > 0) {
+      let x1 = (-b + Math.sqrt(d)) / (2 * a);
+      let x2 = (-b - Math.sqrt(d)) / (2 * a);
+      document.getElementById("res3").innerText = "x1 = " + x1.toFixed(2) + ", x2 = " + x2.toFixed(2);
+    } else if (d === 0) {
+      let x = -b / (2 * a);
+      document.getElementById("res3").innerText = "x = " + x.toFixed(2);
+    } else {
+      document.getElementById("res3").innerText = "لا يوجد حل حقيقي.";
+    }
+  }
+</script>
+
+</body>
+</html>
